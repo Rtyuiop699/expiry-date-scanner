@@ -12,7 +12,7 @@ class HelpActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         binding = ActivityHelpBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        setContentView((binding as androidx.viewbinding.ViewBinding).root)
 
         binding.btnReviewPrivacy.setOnClickListener {
             startActivity(

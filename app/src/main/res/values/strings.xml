@@ -158,6 +158,12 @@
     <string name="expired_one_day">منتهي منذ يوم واحد</string>
     <string name="expired_days">%1$d يوم منذ انتهاء الصلاحية</string>
 
+    <string name="expiry_channel_name">تنبيهات انتهاء الصلاحية</string>
+    <string name="expiry_channel_description">تنبيه بالمنتجات التي قاربت صلاحيتها على الانتهاء</string>
+    <string name="expiry_notification_title">تنبيه انتهاء الصلاحية</string>
+    <string name="expiry_notification_one">يوجد منتج واحد ستنتهي صلاحيته خلال أقل من 10 أيام أو انتهت صلاحيته</string>
+    <string name="expiry_notification_many">يوجد %1$d منتجات ستنتهي صلاحيتها خلال أقل من 10 أيام أو انتهت صلاحيتها</string>
+
     <string name="product_saved_successfully">تم حفظ المنتج بنجاح</string>
     <string name="close">إغلاق</string>
     <string name="long_press_for_options">اضغط ضغط مطول لمزيد من الخيارات: %1$s</string>

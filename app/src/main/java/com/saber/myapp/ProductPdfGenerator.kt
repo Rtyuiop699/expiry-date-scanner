@@ -142,7 +142,11 @@ class ProductPdfGenerator(
                 .create()
             val page = document.startPage(info)
             currentPage = page
-            y = if (pageNumber == 1) drawHeader(page.canvas) else MARGIN
+            if (pageNumber == 1) {
+                y = drawHeader(page.canvas)
+            } else {
+                y = MARGIN
+            }
         }
 
         try {

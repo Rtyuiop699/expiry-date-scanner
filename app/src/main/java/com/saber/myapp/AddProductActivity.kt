@@ -42,7 +42,7 @@ class AddProductActivity : AppCompatActivity() {
     super.onCreate(savedInstanceState)
 
     binding = ActivityAddProductBinding.inflate(layoutInflater)
-    setContentView(binding.root)
+    setContentView((binding as androidx.viewbinding.ViewBinding).root)
 
     databaseHelper = DatabaseHelper(this)
 

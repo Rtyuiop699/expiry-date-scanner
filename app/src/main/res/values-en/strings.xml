@@ -170,6 +170,12 @@ Your inventory data is stored locally on your device. You can review the Privacy
     <string name="expires_today">Expires today</string>
     <string name="expired_one_day">Expired 1 day ago</string>
     <string name="expired_days">%1$d days expired</string>
+
+    <string name="expiry_channel_name">Expiry alerts</string>
+    <string name="expiry_channel_description">Alerts for products that are close to expiring</string>
+    <string name="expiry_notification_title">Expiry alert</string>
+    <string name="expiry_notification_one">1 product expires in less than 10 days or has already expired</string>
+    <string name="expiry_notification_many">%1$d products expire in less than 10 days or have already expired</string>
     <string name="product_saved_successfully">Product saved successfully</string>
     <string name="close">Close</string>
     <string name="long_press_for_options">Long press for more options: %1$s</string>

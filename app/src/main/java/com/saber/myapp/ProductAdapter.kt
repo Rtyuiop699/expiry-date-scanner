@@ -73,6 +73,10 @@ class ProductAdapter(
             itemView.findViewById(
                 R.id.checkBoxSelect
             )
+
+        // الألوان الافتراضية (لإعادتها عند إعادة استخدام العنصر)
+        val defaultExpiryColor: Int = expiryView.currentTextColor
+        val defaultRemainingColor: Int = remainingView.currentTextColor
     }
 
 
@@ -305,6 +309,19 @@ class ProductAdapter(
                 }
             }
         }
+    }
+
+    // =====================================================
+    // لون التاريخ والأيام المتبقية (أحمر إذا أقل من 10 أيام)
+    // =====================================================
+
+    if (ExpiryNotificationHelper.isNearExpiry(daysRemaining)) {
+        val red = Color.parseColor("#E53935")
+        holder.expiryView.setTextColor(red)
+        holder.remainingView.setTextColor(red)
+    } else {
+        holder.expiryView.setTextColor(holder.defaultExpiryColor)
+        holder.remainingView.setTextColor(holder.defaultRemainingColor)
     }
 
     // =====================================================

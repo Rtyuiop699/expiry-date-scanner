@@ -77,12 +77,12 @@ class CameraXHelper(
                     if (bitmap != null) {
                         onImageCaptured(bitmap)
                     } else {
-                        onError(context.getString(R.string.image_processing_failed))
+                        this@CameraXHelper.onError(context.getString(R.string.image_processing_failed))
                     }
                 }
                 
                 override fun onError(exception: ImageCaptureException) {
-                    onError(context.getString(R.string.capture_error, exception.message ?: ""))
+                    this@CameraXHelper.onError(context.getString(R.string.capture_error, exception.message ?: ""))
                 }
             }
         )
