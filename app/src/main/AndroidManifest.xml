@@ -10,6 +10,9 @@
     <!-- الكاميرا -->
     <uses-permission android:name="android.permission.CAMERA" />
 
+    <!-- التنبيهات (أندرويد 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <uses-feature
         android:name="android.hardware.camera"
         android:required="true" />

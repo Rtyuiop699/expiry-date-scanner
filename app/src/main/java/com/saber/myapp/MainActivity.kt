@@ -1,51 +1,41 @@
 package com.saber.myapp
 
 import android.Manifest
-import android.content.pm.PackageManager
-
-import org.opencv.android.OpenCVLoader
-
-import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.os.LocaleListCompat
 import android.animation.ValueAnimator
-import androidx.interpolator.view.animation.FastOutSlowInInterpolator
-import android.view.Gravity
-import android.widget.Space
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
+import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.Gravity
 import android.view.View
 import android.view.inputmethod.InputMethodManager
-import android.widget.EditText
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.Toast
-import android.widget.TextView
-
+import android.widget.*
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.animation.doOnEnd
 import androidx.core.content.FileProvider
+import androidx.core.os.LocaleListCompat
+import androidx.interpolator.view.animation.FastOutSlowInInterpolator
+import androidx.lifecycle.lifecycleScope
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.floatingactionbutton.FloatingActionButton
-import com.google.android.material.button.MaterialButton
-
 import com.skydoves.balloon.ArrowOrientation
 import com.skydoves.balloon.ArrowPositionRules
 import com.skydoves.balloon.Balloon
 import com.skydoves.balloon.BalloonAnimation
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.opencv.android.OpenCVLoader
 
 
 class MainActivity : AppCompatActivity() {
@@ -85,6 +75,29 @@ class MainActivity : AppCompatActivity() {
 
     private var currentBalloon: Balloon? = null
 
+
+    // =========================================================
+    // طلب تصريح التنبيهات (أندرويد 13+) ثم عرض تنبيه الانتهاء
+    // =========================================================
+
+    private val notificationPermissionLauncher =
+        registerForActivityResult(
+            ActivityResultContracts.RequestPermission()
+        ) { granted ->
+            if (granted) {
+                ExpiryNotificationHelper.showIfNeeded(this, productList)
+            }
+        }
+
+    private fun showExpiryNotificationOnOpen() {
+        if (ExpiryNotificationHelper.countNearExpiry(productList) == 0) return
+
+        if (ExpiryNotificationHelper.hasPermission(this)) {
+            ExpiryNotificationHelper.showIfNeeded(this, productList)
+        } else if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
 
     // =========================================================
     // تشغيل شاشة إضافة / تعديل المنتج
@@ -362,6 +375,11 @@ btnHelp.setOnClickListener {
         // تحميل المنتجات
         // =====================================================
         loadProductsFromDatabase()
+
+        // تنبيه واحد عند كل فتح للتطبيق (لا يتكرر عند إعادة إنشاء الشاشة)
+        if (savedInstanceState == null) {
+            showExpiryNotificationOnOpen()
+        }
     }
 
 
